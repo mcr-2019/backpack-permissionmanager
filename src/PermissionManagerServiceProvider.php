@@ -32,6 +32,9 @@ class PermissionManagerServiceProvider extends ServiceProvider
     {
         // use the vendor configuration file as fallback
         $this->mergeConfigFrom(
+            __DIR__.'/config/laravel-permission.php', 'permission'
+        );
+        $this->mergeConfigFrom(
             __DIR__.'/config/laravel-permission.php', 'laravel-permission'
         );
         $this->mergeConfigFrom(
@@ -75,7 +78,7 @@ class PermissionManagerServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $this->setupRoutes($this->app->router);
+        $this->setupRoutes($this->app['router']);
 
         $this->app->register(PermissionServiceProvider::class);
     }

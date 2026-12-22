@@ -100,7 +100,7 @@ return [
         |
         */
 
-        'user_has_permissions' => 'permission_users',
+        'model_has_permissions' => 'permission_users',
 
         /*
         |--------------------------------------------------------------------------
@@ -113,7 +113,7 @@ return [
         |
         */
 
-        'user_has_roles' => 'role_users',
+        'model_has_roles' => 'role_users',
 
         /*
         |--------------------------------------------------------------------------
@@ -128,6 +128,23 @@ return [
 
         'role_has_permissions' => 'permission_roles',
 
+    ],
+
+    'column_names' => [
+        'role_pivot_key' => null,
+        'permission_pivot_key' => null,
+        'model_morph_key' => 'model_id',
+        'team_foreign_key' => 'team_id',
+    ],
+
+    'teams' => false,
+
+    'register_permission_check_method' => true,
+
+    'cache' => [
+        'expiration_time' => DateInterval::createFromDateString('24 hours'),
+        'key' => 'spatie.permission.cache',
+        'store' => 'default',
     ],
 
 ];
